@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Guide: Cardiovascular Pathophysiology</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Font 'Roboto Mono' -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Theme */
+        :root {
+            --bg-dark: #1e1b2e;
+            --bg-mid: #2a2a4a;
+            --bg-light: #44446a;
+            --text-main: #e0e0ff;
+            --text-secondary: #a0a0c0;
+            --accent-pink: #ff79c6;
+            --accent-purple: #bd93f9;
+            --accent-blue: #8be9fd;
+            --correct-green: #50fa7b;
+            --incorrect-red: #ff5555;
+        }
+
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            /* Animated Gradient Background */
+            background: linear-gradient(-45deg, #1e1b2e, #2a2a4a, #1e1b2e, #44446a);
+            background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+        
+        .highlight {
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        .colored-list li::marker {
+            color: var(--accent-purple);
+        }
+
+        .takeaway-card {
+            background-color: var(--bg-mid);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-purple);
+            transition: all 0.3s ease;
+        }
+        .takeaway-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3), 0 0 15px var(--accent-purple);
+        }
+        .takeaway-card-2 { border-color: var(--accent-blue); }
+        .takeaway-card-2:hover { box-shadow: 0 10px 20px rgba(0,0,0,0.3), 0 0 15px var(--accent-blue); }
+        .takeaway-card-3 { border-color: var(--accent-pink); }
+        .takeaway-card-3:hover { box-shadow: 0 10px 20px rgba(0,0,0,0.3), 0 0 15px var(--accent-pink); }
+
+        /* Text Shadow for Titles */
+        .text-shadow-lg {
+            text-shadow: 0 0 10px var(--accent-blue), 0 0 20px var(--accent-pink);
+        }
+
+        /* Accordion */
+        .accordion-header {
+            background-color: var(--bg-mid);
+            color: var(--text-main);
+            transition: all 0.3s ease;
+        }
+        .accordion-header:hover {
+            background-color: var(--bg-light);
+            color: var(--accent-pink);
+        }
+        .accordion-header.active {
+            background-color: var(--bg-light);
+        }
+        .accordion-header.active .accordion-arrow {
+            transform: rotate(180deg);
+        }
+        .accordion-content {
+            background-color: rgba(30, 27, 46, 0.8); /* Translucent dark */
+            border: 1px solid var(--bg-light);
+            border-top: none;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+        
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            border-bottom: 2px dotted var(--accent-pink);
+            cursor: help;
+            color: var(--accent-pink);
+            font-weight: 700;
+        }
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 250px;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            text-align: left;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 10;
+            /* Position to the right */
+            top: 50%;
+            left: 105%;
+            transform: translateY(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            border: 1px solid var(--accent-blue);
+        }
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+        /* Arrow for tooltip (pointing left) */
+        .tooltip .tooltiptext::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: 100%; /* On the left side of the box */
+            margin-top: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: transparent var(--accent-blue) transparent transparent;
+        }
+
+        /* Click to Reveal */
+        .reveal-text {
+            color: var(--accent-pink);
+            background-color: var(--bg-light);
+            padding: 2px 6px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+        .reveal-text:hover {
+            background-color: var(--accent-pink);
+            color: var(--bg-dark);
+        }
+        .reveal-text.revealed {
+            background-color: transparent;
+            color: var(--accent-blue);
+            font-weight: 700;
+            cursor: default;
+        }
+
+        /* Drag and Drop */
+        .sorter-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            padding: 1rem;
+            background-color: var(--bg-dark);
+            border-radius: 8px;
+        }
+        .sorter-bucket {
+            flex: 1;
+            min-width: 200px;
+            padding: 1rem;
+            background-color: var(--bg-mid);
+            border: 2px dashed var(--accent-purple);
+            border-radius: 8px;
+            min-height: 150px;
+            transition: background-color 0.2s;
+        }
+        .sorter-bucket.drag-over {
+            background-color: var(--bg-light);
+        }
+        .sorter-bucket h3 {
+            color: var(--accent-purple);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .sorter-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            min-height: 50px;
+        }
+        .sorter-item {
+            padding: 0.5rem 1rem;
+            background-color: var(--accent-blue);
+            color: var(--bg-dark);
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: move;
+            transition: opacity 0.2s;
+            user-select: none;
+        }
+        .sorter-item.dragging {
+            opacity: 0.5;
+        }
+        .sorter-feedback {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            display: none;
+        }
+        .sorter-feedback.correct {
+            color: var(--correct-green);
+            display: block;
+        }
+        .sorter-feedback.incorrect {
+            color: var(--incorrect-red);
+            display: block;
+        }
+
+        /* Flashcard */
+        .flashcard-container {
+            perspective: 1000px;
+            margin-bottom: 1rem;
+        }
+        .flashcard {
+            width: 100%;
+            height: 250px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+        .flashcard.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .flashcard-front {
+            background-color: var(--bg-mid);
+            border: 2px solid var(--accent-purple);
+            color: var(--text-main);
+        }
+        .flashcard-back {
+            background-color: var(--bg-light);
+            border: 2px solid var(--accent-blue);
+            color: var(--text-main);
+            transform: rotateY(180deg);
+        }
+        .flashcard-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+        .flashcard-nav button {
+            background-color: var(--accent-purple);
+            color: var(--bg-dark);
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        .flashcard-nav button:hover {
+            background-color: var(--accent-pink);
+        }
+        .flashcard-nav button:disabled {
+            background-color: var(--bg-light);
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .flashcard-counter {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        /* Quiz Styling */
+        .quiz-question {
+            background-color: var(--bg-mid);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--bg-light);
+        }
+        .quiz-option {
+            display: block;
+            background-color: var(--bg-light);
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+        .quiz-option:hover {
+            border-color: var(--accent-purple);
+        }
+        .quiz-option input[type="radio"] {
+            display: none;
+        }
+        .quiz-option.selected {
+            background-color: var(--accent-purple);
+            color: var(--bg-dark);
+            font-weight: 700;
+        }
+        .quiz-option.correct {
+            background-color: var(--correct-green);
+            color: var(--bg-dark);
+            font-weight: 700;
+            border-color: var(--correct-green);
+        }
+        .quiz-option.incorrect {
+            background-color: var(--incorrect-red);
+            color: var(--bg-dark);
+            font-weight: 700;
+            border-color: var(--incorrect-red);
+        }
+        #submit-quiz {
+            background-color: var(--accent-pink);
+            color: var(--bg-dark);
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        #submit-quiz:hover {
+            background-color: var(--text-main);
+            box-shadow: 0 0 10px var(--accent-pink);
+        }
+        #quiz-results {
+            background-color: var(--bg-mid);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 2px solid var(--accent-pink);
+        }
+        .feedback {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+        }
+        .feedback.correct {
+            background-color: rgba(80, 250, 123, 0.1);
+            color: var(--correct-green);
+            border: 1px solid var(--correct-green);
+        }
+        .feedback.incorrect {
+            background-color: rgba(255, 85, 85, 0.1);
+            color: var(--incorrect-red);
+            border: 1px solid var(--incorrect-red);
+        }
+
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-5xl mb-4 text-shadow-lg">
+                Cardiovascular Pathophysiology
+            </h1>
+            <p class="text-lg text-secondary" style="color: var(--text-secondary);">Your interactive guide to the CVS lecture</p>
+        </header>
+
+        <!-- NEW: Summary Section -->
+        <div class="my-10">
+            <h2 class="text-3xl font-bold mb-6 text-center gradient-text">Lecture Summary: Key Takeaways</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="takeaway-card">
+                    <h3 class="text-xl font-bold mb-2">Risk Factors</h3>
+                    <p class="text-secondary" style="color: var(--text-secondary);"><span class="highlight">Modifiable:</span> Smoking, HTN, high LDL, diabetes, obesity. <span class="highlight">Non-Modifiable:</span> Age, male gender (pre-menopause), family history.</p>
+                </div>
+                <div class="takeaway-card takeaway-card-2">
+                    <h3 class="text-xl font-bold mb-2">Cardiac Tamponade</h3>
+                    <p class="text-secondary" style="color: var(--text-secondary);">Fluid/blood in the pericardial sac compresses the heart, <span class="highlight">impairing diastolic filling</span> and causing a sharp drop in cardiac output.</p>
+                </div>
+                <div class="takeaway-card takeaway-card-3">
+                    <h3 class="text-xl font-bold mb-2">Cardiogenic Shock</h3>
+                    <p class="text-secondary" style="color: var(--text-secondary);">"Pump Failure." Severe left-sided HF, often from an MI affecting <span class="highlight">>40%</span> of the heart. Leads to a "vicious cycle" of low CO and high O2 demand.</p>
+                </div>
+                <div class="takeaway-card takeaway-card-2">
+                    <h3 class="text-xl font-bold mb-2">Atherosclerosis</h3>
+                    <p class="text-secondary" style="color: var(--text-secondary);"><span class="highlight">LDL ("bad")</span> lipids deposit in artery walls, forming plaques. <span class="highlight">HDL ("good")</span> prevents this. Leads to ischemia, aneurysm, or emboli.</p>
+                </div>
+                <div class="takeaway-card takeaway-card-3">
+                    <h3 class="text-xl font-bold mb-2">Coronary Artery Disease</h3>
+                    <p class="text-secondary" style="color: var(--text-secondary);">Most often caused by atherosclerosis. Imbalance of O2 supply/demand -> <span class="highlight">myocardial ischemia</span> -> anaerobic metabolism -> <span class="highlight">lactic acid</span> -> angina.</p>
+                </div>
+                <div class="takeaway-card">
+                    <h3 class="text-xl font-bold mb-2">Heart Failure</h3>
+                    <p class="text-secondary" style="color: var(--text-secondary);"><span class="highlight">Left-Sided:</span> Blood backs up into the <span class="highlight">Lungs</span> (pulmonary edema). <span class="highlight">Right-Sided:</span> Blood backs up into the <span class="highlight">Body</span> (systemic edema, JVD).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Intro & Risk Factors -->
+        <div class="mb-4">
+            <button class="accordion-header w-full flex justify-between items-center p-4 rounded-lg font-bold text-xl">
+                <span class="flex items-center">
+                    <!-- Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-accent-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                    Introduction & Risk Factors
+                </span>
+                <svg class="w-6 h-6 transition-transform accordion-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="accordion-content rounded-b-lg p-5">
+                <h3 class="text-xl font-bold mb-2 text-accent-blue">Introduction to the CVS</h3>
+                <p class="mb-4">The cardiovascular system (heart, arteries, veins, lymphatics) transports O2, nutrients, and hormones, while removing waste. Cardiovascular disease is the leading cause of death, with <span class="highlight">Myocardial Infarction (MI)</span> as the primary cause.</p>
+
+                <h3 class="text-xl font-bold mb-2 mt-6 text-accent-blue">Risk Factors of Cardiovascular Diseases</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-light p-4 rounded-lg border border-green-400">
+                        <h3 class="text-xl font-bold mb-2 text-green-400">Modifiable Risk Factors</h3>
+                        <ul class="list-disc list-inside space-y-1 colored-list">
+                            <li>Elevated serum lipid levels</li>
+                            <li>Hypertension</li>
+                            <li>Cigarette smoking</li>
+                            <li>Diabetes mellitus</li>
+                            <li>Sedentary lifestyle</li>
+                            <li>Stress</li>
+                            <li>Obesity (esp. abdominal: <span class="reveal-text">????</span> in men, <span class="reveal-text">????</span> in women)</li>
+                            <li>Excessive intake of saturated fats, carbs, salt</li>
+                        </ul>
+                    </div>
+                    <div class="bg-light p-4 rounded-lg border border-red-400">
+                        <h3 class="text-xl font-bold mb-2 text-red-400">Non-Modifiable Risk Factors</h3>
+                        <ul class="list-disc list-inside space-y-1 colored-list">
+                            <li><strong>Age:</strong> Susceptibility increases (unusual before 40).</li>
+                            <li><strong>Male Gender:</strong> <span class="tooltip">Estrogen<span class="tooltiptext">Estrogen has a protective effect, making women less susceptible until after menopause.</span></span> is protective; women become as susceptible as men <span class="highlight">after menopause</span>.</li>
+                            <li><strong>Family History:</strong> Increases chances of premature CV disease.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section: Cardiac Tamponade -->
+        <div class="mb-4">
+            <button class="accordion-header w-full flex justify-between items-center p-4 rounded-lg font-bold text-xl">
+                <span class="flex items-center">
+                    <!-- Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-accent-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 9a3 3 0 003 3m-3-3a3 3 0 013-3m3 3a3 3 0 00-3-3m-3 3c0 1.657 1.343 3 3 3M9 9v3m3-3v3m-3 3h3m-3 3h3m3-3v-3m0 3v3m0-3h-3m3 0h3m-3-3h-3" />
+                    </svg>
+                    Disorder: Cardiac Tamponade
+                </span>
+                <svg class="w-6 h-6 transition-transform accordion-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="accordion-content rounded-b-lg p-5">
+                <p class="mb-4">In cardiac tamponade, a rapid rise in <span class="tooltip">intrapericardial pressure<span class="tooltiptext">Pressure inside the pericardial sac, the space surrounding the heart.</span></span> impairs <span class="highlight">diastolic filling</span> of the heart (the heart's ability to relax and fill with blood).</p>
+                <ul class="list-disc list-inside mb-4 pl-4 space-y-2 colored-list">
+                    <li><strong>Cause:</strong> Blood or fluid accumulation in the <span class="highlight">pericardial sac</span> causes compression of the heart chambers.</li>
+                    <li><strong>Pathophysiology:</strong> This ⬇️ blood flow into ventricles ➔ ⬇️ amount of blood pumped out ➔ <strong class="text-accent-pink">⬇️ Cardiac Output</strong>.</li>
+                    <li><strong>Severity:</strong> Can be fatal. As little as <span class="highlight">200 ml</span> (if rapid) or over <span class="highlight">2,000 ml</span> (if slow) can cause it.</li>
+                    <li><strong>Outcome:</strong> If untreated, leads to <span class="reveal-text">????</span> and death.</li>
+                </ul>
+
+                <h3 class="text-xl font-bold mb-2 mt-6 text-accent-blue">Causes of Cardiac Tamponade</h3>
+                <ul class="list-disc list-inside mb-4 pl-4 space-y-2 colored-list">
+                    <li><strong>Effusion:</strong> From cancer, bacterial infections, tuberculosis, acute rheumatic fever.</li>
+                    <li><strong>Hemorrhage (Trauma):</strong> Gunshot/stab wound, cardiac surgery, catheter perforation.</li>
+                    <li><strong>Hemorrhage (Nontraumatic):</strong> Rupture of heart/great vessels, anticoagulant therapy.</li>
+                    <li><strong>Chronic Renal Failure:</strong> Can occur during dialysis.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section: Cardiogenic Shock -->
+        <div class="mb-4">
+            <button class="accordion-header w-full flex justify-between items-center p-4 rounded-lg font-bold text-xl">
+                <span class="flex items-center">
+                    <!-- Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-accent-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    Disorder: Cardiogenic Shock
+                </span>
+                <svg class="w-6 h-6 transition-transform accordion-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="accordion-content rounded-b-lg p-5">
+                <p class="mb-4">Also called <span class="highlight">"Pump Failure"</span>, this is a condition of diminished cardiac output that severely impairs tissue perfusion and oxygen delivery. It reflects severe left-sided heart failure.</p>
+                <ul class="list-disc list-inside mb-4 pl-4 space-y-2 colored-list">
+                    <li><strong>Cause:</strong> A serious complication of acute MI, typically affecting patients where the infarct exceeds <span class="reveal-text">????</span> of the heart's muscle mass.</li>
+                    <li><strong>Prognosis:</strong> Very poor. Mortality may exceed 85%, and most die within 24 hours of onset.</li>
+                </ul>
+
+                <h3 class="text-xl font-bold mb-2 mt-6 text-accent-blue">Flowchart: How it Happens</h3>
+                <div class="bg-bg-mid p-4 rounded-lg mb-4">
+                    <ul class="list-none space-y-2">
+                        <li class="p-2 bg-bg-light rounded text-center">Left Ventricular Dysfunction</li>
+                        <li class="text-center text-accent-blue">⬇️</li>
+                        <li class="p-2 bg-bg-light rounded text-center">Compensatory Mechanisms (Aim to ⬆️ CO)</li>
+                        <li class="text-center text-accent-blue">⬇️</li>
+                        <li class="p-2 bg-bg-light rounded text-center">Baroreceptors in Aorta/Carotid Activate Sympathetic Nervous System</li>
+                        <li class="text-center text-accent-blue">⬇️</li>
+                        <li class="p-2 bg-bg-light rounded text-center">Sympathetic Responses: ⬆️ HR, ⬆️ LV filling pressure, ⬆️ peripheral resistance</li>
+                    </ul>
+                </div>
+
+                <h3 class="text-xl font-bold mb-2 text-accent-blue">Flowchart: The Vicious Cycle</h3>
+                <div class="bg-bg-mid p-4 rounded-lg mb-4">
+                    <ul class="list-none space-y-2">
+                        <li class="p-2 bg-bg-light rounded text-center">Compensatory responses <span class="highlight">initially stabilize</span> the patient...</li>
+                        <li class="text-center text-accent-pink">⬇️</li>
+                        <li class="p-2 bg-bg-light rounded text-center">...but O2 demands of the compromised heart <span class="highlight">rise</span>, and the patient deteriorates.</li>
+                        <li class="text-center text-accent-pink">⬇️</li>
+                        <li class="p-2 bg-accent-pink text-bg-dark font-bold rounded text-center">VICIOUS CYCLE BEGINS</li>
+                        <li class="text-center text-accent-pink">⬇️</li>
+                        <li class="p-2 bg-bg-light rounded text-center">Low Cardiac Output</li>
+                        <li class="text-center text-accent-pink">⬇️</li>
+                        <li class="p-2 bg-bg-light rounded text-center">Sympathetic Compensation (⬆️ HR, ⬆️ resistance)</li>
+                        <li class="text-center text-accent-pink">⬇️</li>
+                        <li class="p-2 bg-bg-light rounded text-center">Myocardial Ischemia (due to ⬆️ O2 demand)</li>
+                        <li class="text-center text-accent-pink">⬇️</li>
+                        <li class="p-2 bg-bg-light rounded text-center">Even <span class="highlight">LOWER</span> Cardiac Output</li>
+                    </ul>
+                </div>
+
+                <h3 class="text-xl font-bold mb-2 mt-6 text-accent-blue">Symptoms (Signs of Poor Tissue Perfusion)</h3>
+                <ul class="list-disc list-inside mb-4 pl-4 space-y-2 colored-list">
+                    <li>Cold, pale, clammy skin</li>
+                    <li>Drop in systolic BP (<span class="reveal-text">????</span> below baseline or < 80 mmHg)</li>
+                    <li>Weak peripheral pulses</li>
+                    <li>Tachycardia (fast heart rate)</li>
+                    <li>Rapid, shallow respirations</li>
+                    <li>Oliguria (urine output <span class="reveal-text">????</span>)</li>
+                    <li>Restlessness, confusion</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section: Atherosclerosis -->
+        <div class="mb-4">
+            <button class="accordion-header w-full flex justify-between items-center p-4 rounded-lg font-bold text-xl">
+                <span class="flex items-center">
+                    <!-- Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-accent-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6.551l.001.001M10 20.651l.001.001M16.143 3.107l-.001.001M3.857 17.893l-.001.001M5.929 7.929l.001.001M18.071 16.071l.001.001M12 13.601l.001.001M12 7.601l.001.001M16.143 20.893l-.001.001M3.857 6.107l-.001.001M7.929 18.071l.001.001M16.071 5.929l.001.001" />
+                    </svg>
+                    Disorder: Atherosclerosis
+                </span>
+                <svg class="w-6 h-6 transition-transform accordion-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="accordion-content rounded-b-lg p-5">
+                <p class="mb-4">Caused by deposition of <span class="tooltip">plasma lipids (plaques)<span class="tooltiptext">These lipids are transported in a water-soluble form called lipoproteins.</span></span> in the wall of the arteries. This is called <span class="highlight">hyperlipidemia</span> or <span class="highlight">hypercholesterolemia</span>.</p>
+                <ul class="list-disc list-inside mb-4 pl-4 space-y-2 colored-list">
+                    <li><strong>The "Bad" Lipids:</strong> <span class="tooltip">LDL<span class="tooltiptext">Low-Density Lipoprotein. The "bad" cholesterol that gets deposited in artery walls.</span></span> (Low-Density Lipoprotein) & VLDL.</li>
+                    <li><strong>The "Good" Lipid:</strong> <span class="tooltip">HDL<span class="tooltiptext">High-Density Lipoprotein. The "good" cholesterol that *prevents* deposition of other lipids.</span></span> (High-Density Lipoprotein) <span class="highlight">prevents deposition</span>.</li>
+                    <li><strong>Causes of Hyperlipidemia:</strong> Lifestyle (high-fat diet, sedentary), Drugs (<span class="reveal-text">????</span>), or genetics.</li>
+                    <li><strong>Manifestations:</strong> Tissue ischemia (⬇️ blood flow), Aneurysm/bleeding (weak walls), or travelling <span class="highlight">emboli</span> (from broken plaque).</li>
+                    <li><strong>Link to HTN:</strong> Atherosclerosis ➔ ⬆️ peripheral resistance (loss of elasticity) ➔ <span class="highlight">Hypertension</span> ➔ Heart Failure.</li>
+                </ul>
+
+                <h3 class="text-xl font-bold mb-2 mt-6 text-accent-blue">Flowchart: Development of Atherosclerosis</h3>
+                <div class="bg-bg-mid p-4 rounded-lg mb-4">
+                    <ul class="list-none space-y-2">
+                        <li class="p-2 bg-bg-light rounded">Endothelial Injury (from HTN, smoking toxins, etc.)</li>
+                        <li class="text-center text-accent-blue">⬇️</li>
+                        <li class="p-2 bg-bg-light rounded">Infiltration of cholesterol molecules into vessel walls</li>
+                        <li class="text-center text-accent-blue">⬇️</li>
+                        <li class="p-2 bg-bg-light rounded">Monocytes enter, release growth factors (stimulate cell proliferation)</li>
+                        <li class="text-center text-accent-blue">⬇️</li>
+                        <li class="p-2 bg-bg-light rounded">Monocytes phagocytize lipoproteins ➔ become lipid-filled <span class="highlight">"foam cells"</span></li>
+                        <li class="text-center text-accent-blue">⬇️</li>
+                        <li class="p-2 bg-bg-light rounded">Platelets adhere, fibroblasts infiltrate ➔ <span class="highlight">sclerosis (hardening)</span> of tissue</li>
+                        <li class="text-center text-accent-blue">⬇️</li>
+                        <li class="p-2 bg-bg-light rounded">Calcification of plaques may occur</li>
+                        <li class="text-center text-accent-blue">⬇️</li>
+                        <li class="p-2 bg-accent-pink text-bg-dark font-bold rounded text-center">Significant narrowing of the blood vessel lumen</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: CAD -->
+        <div class="mb-4">
+            <button class="accordion-header w-full flex justify-between items-center p-4 rounded-lg font-bold text-xl">
+                <span class="flex items-center">
+                    <!-- Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-accent-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                    Disorder: Coronary Artery Disease (CAD) & Angina
+                </span>
+                <svg class="w-6 h-6 transition-transform accordion-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="accordion-content rounded-b-lg p-5">
+                <p class="mb-4">CAD is the loss of O2 and nutrients to myocardial tissue because of <span class="highlight">decreased coronary blood flow</span>. The <span class="highlight">most common cause is atherosclerosis</span>.</p>
+                <p class="mb-4">Plaques narrow the coronary artery lumens, reducing blood flow. This leads to <span class="tooltip">myocardial ischemia<span class="tooltiptext">A temporary deficiency of blood flow to the heart muscle.</span></span> (temporary lack of blood) and can progress to <span class="tooltip">necrosis<span class="tooltiptext">Permanent death of heart tissue (a myocardial infarction, or heart attack).</span></span> (tissue death, or MI).</p>
+
+                <h3 class="text-xl font-bold mb-2 mt-6 text-accent-blue">Flowchart: Pathophysiology of CAD</h3>
+                <div class="bg-bg-mid p-4 rounded-lg mb-4">
+                    <ul class="list-none space-y-2">
+                        <li class="p-2 bg-bg-light rounded">Atherosclerosis progresses ➔ Vessel cannot dilate</li>
+                        <li class="text-center text-accent-blue">⬇️</li>
+                        <li class="p-2 bg-bg-light rounded">Imbalance: Myocardial O2 demand ⬆️, O2 supply ⬇️</li>
+                        <li class="text-center text-accent-blue">⬇️</li>
+                        <li class="p-2 bg-bg-light rounded">Localized Myocardial Ischemia</li>
+                        <li class="text-center text-accent-blue">⬇️</li>
+                        <li class="p-2 bg-bg-light rounded">O2 deprivation ➔ Myocardium shifts from <span class="highlight">aerobic</span> to <span class="highlight">anaerobic metabolism</span></li>
+                        <li class="text-center text-accent-blue">⬇️</li>
+                        <li class="p-2 bg-bg-light rounded"><span class="highlight">Lactic Acid</span> (end product) accumulates</li>
+                        <li class="text-center text-accent-blue">⬇️</li>
+                        <li class="p-2 bg-bg-light rounded">Cellular pH ⬇️ (acidosis)</li>
+                        <li class="text-center text-accent-blue">⬇️</li>
+                        <li class="p-2 bg-accent-pink text-bg-dark font-bold rounded text-center">Impaired Left Ventricular Function</li>
+                    </ul>
+                </div>
+
+                <h3 class="text-xl font-bold mb-2 mt-6 text-accent-blue">Angina (The Classic Sign of CAD)</h3>
+                <ul class="list-disc list-inside mb-4 pl-4 space-y-2 colored-list">
+                    <li><strong>Description:</strong> Burning, squeezing, or crushing tightness in the substernal area.</li>
+                    <li><strong>Radiation:</strong> May radiate to the <span class="highlight">left arm, neck, jaw, or shoulder blade</span>.</li>
+                    <li><strong>Other Symptoms:</strong> Nausea, vomiting, fainting, sweating, cool extremities.</li>
+                    <li><strong>Triggers:</strong> Physical exertion, emotional excitement, exposure to cold, large meal.</li>
+                    <li><strong><span class="reveal-text">????</span>:</strong> Pain is predictable and relieved by rest or nitrates.</li>
+                    <li><strong><span class="reveal-text">????</span>:</strong> Pain increases in frequency/duration and is more easily induced.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section: Heart Failure -->
+        <div class="mb-4">
+            <button class="accordion-header w-full flex justify-between items-center p-4 rounded-lg font-bold text-xl">
+                <span class="flex items-center">
+                    <!-- Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-accent-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636a9 9 0 010 12.728m-2.828-2.828a5 5 0 010-7.072m-2.828 2.828a1 1 0 010-1.414m-2.828-2.828a1 1 0 01-1.414 0m-2.828 2.828a5 5 0 010 7.072m-2.828 2.828a9 9 0 010-12.728" />
+                    </svg>
+                    Disorder: Heart Failure (Left-Sided vs. Right-Sided)
+                </span>
+                <svg class="w-6 h-6 transition-transform accordion-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="accordion-content rounded-b-lg p-5">
+                <p class="mb-4">Occurs when the myocardium can't pump effectively enough to meet the body's metabolic needs. Pump failure usually occurs in a damaged left ventricle.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-light p-4 rounded-lg">
+                        <h3 class="text-xl font-bold mb-2 text-accent-pink">Left-Sided Heart Failure</h3>
+                        <p class="mb-4 text-secondary" style="color: var(--text-secondary);">Ineffective <span class="highlight">left</span> ventricular function. Blood pools and backs up into the left atrium and then into the <span class="highlight">LUNGS</span>.</p>
+                        <h4 class="text-lg font-bold mb-2 text-accent-pink">Flowchart:</h4>
+                        <ul class="list-none space-y-2">
+                            <li class="p-2 bg-bg-mid rounded">1. Increased Workload ➔ LV enlarges (stretched tissue)</li>
+                            <li class="text-center text-accent-pink">⬇️</li>
+                            <li class="p-2 bg-bg-mid rounded">2. Decreased LV Function ➔ Blood pools in LV/LA, backs up to lungs</li>
+                            <li class="text-center text-accent-pink">⬇️</li>
+                            <li class="p-2 bg-bg-mid rounded">3. Impaired Pulmonary Circulation ➔ ⬆️ Capillary Pressure</li>
+                            <li class="text-center text-accent-pink">⬇️</li>
+                            <li class="p-2 bg-bg-mid rounded text-center font-bold"><span class="highlight">PULMONARY EDEMA</span></li>
+                            <li class="text-center text-accent-pink">⬇️</li>
+                            <li class="p-2 bg-bg-mid rounded">4. Worsened Edema (when lying down, ⬆️ venous return)</li>
+                            <li class="text-center text-accent-pink">⬇️</li>
+                            <li class="p-2 bg-bg-mid rounded">5. Progression ➔ RV becomes stressed ➔ Right-Sided HF</li>
+                        </ul>
+                    </div>
+                    <div class="bg-light p-4 rounded-lg">
+                        <h3 class="text-xl font-bold mb-2 text-accent-blue">Right-Sided Heart Failure</h3>
+                        <p class="mb-4 text-secondary" style="color: var(--text-secondary);">Ineffective <span class="highlight">right</span> ventricular function. Most common cause is <span class="highlight">left-sided HF</span>. Blood backs up into the right atrium and then into the <span class="highlight">BODY (SYSTEMIC)</span>.</p>
+                        <h4 class="text-lg font-bold mb-2 text-accent-blue">Flowchart:</h4>
+                        <ul class="list-none space-y-2">
+                            <li class="p-2 bg-bg-mid rounded">1. Stressed RV enlarges ➔ Stretched tissue ➔ Arrhythmias</li>
+                            <li class="text-center text-accent-blue">⬇️</li>
+                            <li class="p-2 bg-bg-mid rounded">2. Decreased RV Function ➔ Blood pools in RV/RA, backs up to Vena Cava</li>
+                            <li class="text-center text-accent-blue">⬇️</li>
+                            <li class="p-2 bg-bg-mid rounded">3. Systemic Congestion ➔ <span class="highlight">JVD</span>, Liver/Spleen Swelling</li>
+                            <li class="text-center text-accent-blue">⬇️</li>
+                            <li class="p-2 bg-bg-mid rounded">4. Increased Capillary Pressure ➔ Fluid forced into interstitial space</li>
+                            <li class="text-center text-accent-blue">⬇️</li>
+                            <li class="p-2 bg-bg-mid rounded text-center font-bold"><span class="highlight">TISSUE EDEMA</span> (legs, abdomen)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Hypertension -->
+        <div class="mb-4">
+            <button class="accordion-header w-full flex justify-between items-center p-4 rounded-lg font-bold text-xl">
+                <span class="flex items-center">
+                    <!-- Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-accent-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+                    </svg>
+                    Disorder: Hypertension (HTN)
+                </span>
+                <svg class="w-6 h-6 transition-transform accordion-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="accordion-content rounded-b-lg p-5">
+                <p class="mb-4">An intermittent or sustained elevation of blood pressure: <span class="highlight">Systolic ≥ 140 mmHg</span> or <span class="highlight">Diastolic ≥ 90 mmHg</span>.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div class="bg-light p-4 rounded-lg">
+                        <h3 class="text-xl font-bold mb-2 text-accent-pink">1. Essential (Primary) HTN</h3>
+                        <p class="text-secondary" style="color: var(--text-secondary);">Etiology is complex and involves several interacting mechanisms. Begins insidiously.</p>
+                    </div>
+                    <div class="bg-light p-4 rounded-lg">
+                        <h3 class="text-xl font-bold mb-2 text-accent-blue">2. Secondary HTN</h3>
+                        <p class="text-secondary" style="color: var(--text-secondary);">Related to a specific systemic disease that raises peripheral resistance or cardiac output.</p>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-bold mb-2 mt-6 text-accent-blue">Causes of Secondary Hypertension</h3>
+                <ul class="list-disc list-inside mb-4 pl-4 space-y-2 colored-list">
+                    <li><strong>Chronic Kidney Disease (Most Common):</strong> Interferes with Na+ excretion and the <span class="highlight">Renin-Angiotensin-Aldosterone System (RAAS)</span>.</li>
+                    <li><strong><span class="tooltip">Cushing's Syndrome<span class="tooltiptext">A condition caused by excess cortisol.</span></span>:</strong> ⬆️ Cortisol ➔ ⬆️ renal Na+ retention, ⬆️ Angiotensin II.</li>
+                    <li><strong>Primary Aldosteronism:</strong> ⬆️ Aldosterone ➔ ⬆️ intravascular volume, vasoconstriction.</li>
+                    <li><strong><span class="tooltip">Pheochromocytoma<span class="tooltiptext">A tumor of the adrenal medulla.</span></span>:</strong> Tumor secretes <span class="highlight">epinephrine</span> (⬆️ CO) and <span class="highlight">norepinephrine</span> (⬆️ peripheral resistance).</li>
+                </ul>
+
+                <h3 class="text-xl font-bold mb-2 mt-6 text-accent-blue">Late Complications & Effects on Heart</h3>
+                <p class="mb-4">HTN increases the heart's workload, causing <span class="highlight">Left Ventricular Hypertrophy</span>. This can lead to Left-Sided HF ➔ Pulmonary Edema ➔ Right-Sided HF.</p>
+                <p class="mb-4">Other complications include <span class="highlight">stroke</span>, hypertensive encephalopathy, <span class="highlight">retinopathy</span> (blindness), and <span class="highlight">renal failure</span>.</p>
+            </div>
+        </div>
+
+        <!-- Interactive Sorter -->
+        <div class="my-10">
+            <h2 class="text-3xl font-bold mb-6 text-center gradient-text">Interactive Sorter: Risk Factors</h2>
+            <p class="text-center text-secondary mb-6" style="color: var(--text-secondary);">Drag the risk factor into the correct category.</p>
+            <div class="sorter-container" id="sorter-container">
+                <div class="sorter-bucket" data-bucket-id="modifiable">
+                    <h3>Modifiable (Can be changed)</h3>
+                    <div class="sorter-items" data-bucket-id="modifiable"></div>
+                    <span class="sorter-feedback"></span>
+                </div>
+                <div class="sorter-bucket" data-bucket-id="non-modifiable">
+                    <h3>Non-Modifiable (Cannot be changed)</h3>
+                    <div class="sorter-items" data-bucket-id="non-modifiable"></div>
+                    <span class="sorter-feedback"></span>
+                </div>
+            </div>
+            <div class="sorter-items" id="item-source" style="background-color: var(--bg-dark); padding-top: 1rem;">
+                <div class="sorter-item" draggable="true" data-item-id="1" data-correct-bucket="modifiable">Cigarette Smoking</div>
+                <div class="sorter-item" draggable="true" data-item-id="2" data-correct-bucket="non-modifiable">Age</div>
+                <div class="sorter-item" draggable="true" data-item-id="3" data-correct-bucket="modifiable">Hypertension</div>
+                <div class="sorter-item" draggable="true" data-item-id="4" data-correct-bucket="non-modifiable">Male Gender</div>
+                <div class="sorter-item" draggable="true" data-item-id="5" data-correct-bucket="modifiable">Sedentary Lifestyle</div>
+                <div class="sorter-item" draggable="true" data-item-id="6" data-correct-bucket="non-modifiable">Family History</div>
+                <div class="sorter-item" draggable="true" data-item-id="7" data-correct-bucket="modifiable">Obesity</div>
+                <div class="sorter-item" draggable="true" data-item-id="8" data-correct-bucket="modifiable">Elevated Serum Lipids</div>
+            </div>
+        </div>
+
+        <!-- Flashcard Deck 1 -->
+        <div class="my-10">
+            <h2 class="text-3xl font-bold mb-6 text-center gradient-text">Flashcard Deck 1: Conditions & Causes</h2>
+            <p class="text-center text-secondary mb-6" style="color: var(--text-secondary);">Click the card to flip it. (12 cards)</p>
+            
+            <div class="max-w-2xl mx-auto">
+                <div class="flashcard-container">
+                    <div id="flashcard" class="flashcard">
+                        <div class="flashcard-face flashcard-front">
+                            <span id="flashcard-front-text" class="text-xl md:text-2xl font-bold"></span>
+                        </div>
+                        <div class="flashcard-face flashcard-back">
+                            <span id="flashcard-back-text" class="text-lg md:text-xl"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard-nav">
+                    <button id="prev-card">Previous</button>
+                    <span id="flashcard-counter" class="flashcard-counter">Card 1 / 12</span>
+                    <button id="next-card">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flashcard Deck 2 -->
+        <div class="my-10">
+            <h2 class="text-3xl font-bold mb-6 text-center gradient-text">Flashcard Deck 2: HF & Hypertension</h2>
+            <p class="text-center text-secondary mb-6" style="color: var(--text-secondary);">A second deck focused on heart failure and HTN. (13 cards)</p>
+            
+            <div class="max-w-2xl mx-auto">
+                <div class="flashcard-container">
+                    <div id="flashcard-2" class="flashcard">
+                        <div class="flashcard-face flashcard-front">
+                            <span id="flashcard-front-text-2" class="text-xl md:text-2xl font-bold"></span>
+                        </div>
+                        <div class="flashcard-face flashcard-back">
+                            <span id="flashcard-back-text-2" class="text-lg md:text-xl"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard-nav">
+                    <button id="prev-card-2">Previous</button>
+                    <span id="flashcard-counter-2" class="flashcard-counter">Card 1 / 13</span>
+                    <button id="next-card-2">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Interactive Quiz -->
+        <div class="my-10">
+            <h2 class="text-3xl font-bold mb-6 text-center gradient-text">Test Your Knowledge</h2>
+            <p class="text-center text-secondary mb-6" style="color: var(--text-secondary);">Test your understanding with this 20-question quiz based on the lecture.</p>
+            
+            <form id="quiz-form">
+                <!-- Question 1 -->
+                <div class="quiz-question" data-correct-index="1" data-explanation="Age, male gender, and family history are non-modifiable. Elevated serum lipids (high cholesterol) is a modifiable risk factor.">
+                    <p class="text-lg font-semibold mb-4">1. Which of the following is a *modifiable* risk factor for cardiovascular disease?</p>
+                    <label class="quiz-option"><input type="radio" name="q1" value="0"><span>Age</span></label>
+                    <label class="quiz-option"><input type="radio" name="q1" value="1"><span>Elevated serum lipid levels</span></label>
+                    <label class="quiz-option"><input type="radio" name="q1" value="2"><span>Male gender</span></label>
+                    <label class="quiz-option"><input type="radio" name="q1" value="3"><span>Family history</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="quiz-question" data-correct-index="3" data-explanation="Estrogen provides a protective effect, so women are less susceptible *until after menopause*, at which point their risk becomes similar to men's.">
+                    <p class="text-lg font-semibold mb-4">2. Why are women generally less susceptible to heart disease than men?</p>
+                    <label class="quiz-option"><input type="radio" name="q2" value="0"><span>They have naturally lower blood pressure.</span></label>
+                    <label class="quiz-option"><input type="radio" name="q2" value="1"><span>They are less prone to stress.</span></label>
+                    <label class="quiz-option"><input type="radio" name="q2" value="2"><span>They have larger coronary arteries.</span></label>
+                    <label class="quiz-option"><input type="radio" name="q2" value="3"><span>Estrogen has a protective effect (pre-menopause).</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="quiz-question" data-correct-index="2" data-explanation="Cardiac tamponade is the compression of the heart by fluid in the pericardial sac, which impairs *diastolic filling* (the heart's ability to fill).">
+                    <p class="text-lg font-semibold mb-4">3. What is the primary mechanism of Cardiac Tamponade?</p>
+                    <label class="quiz-option"><input type="radio" name="q3" value="0"><span>A large myocardial infarction in the left ventricle.</span></label>
+                    <label class="quiz-option"><input type="radio" name="q3" value="1"><span>A plaque rupture in a coronary artery.</span></label>
+                    <label class="quiz-option"><input type="radio" name="q3" value="2"><span>Fluid in the pericardial sac compresses the heart, impairing diastolic filling.</span></label>
+                    <label class="quiz-option"><input type="radio" name="q3" value="3"><span>The heart's electrical system fails, causing arrhythmia.</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="quiz-question" data-correct-index="1" data-explanation="Cardiogenic shock, or 'pump failure', is a severe complication of an acute MI where the infarct size typically exceeds 40% of the heart muscle.">
+                    <p class="text-lg font-semibold mb-4">4. Cardiogenic shock typically occurs as a complication of an acute MI when the area of infarction exceeds:</p>
+                    <label class="quiz-option"><input type="radio" name="q4" value="0"><span>10% of the heart's muscle mass</span></label>
+                    <label class="quiz-option"><input type="radio" name="q4" value="1"><span>40% of the heart's muscle mass</span></label>
+                    <label class="quiz-option"><input type="radio" name="q4" value="2"><span>75% of the heart's muscle mass</span></label>
+                    <label class="quiz-option"><input type="radio" name="q4" value="3"><span>Any amount; size is not a factor.</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="quiz-question" data-correct-index="0" data-explanation="The 'vicious cycle' is: Low CO -> Sympathetic compensation -> Increased O2 demand on the *already ischemic* heart -> Even lower CO.">
+                    <p class="text-lg font-semibold mb-4">5. What is the "vicious cycle" in cardiogenic shock?</p>
+                    <label class="quiz-option"><input type="radio" name="q5" value="0"><span>Low CO ➔ Sympathetic Compensation ➔ Myocardial Ischemia ➔ Even Lower CO</span></label>
+                    <label class="quiz-option"><input type="radio" name="q5" value="1"><span>High CO ➔ Parasympathetic Response ➔ Bradycardia ➔ Low CO</span></label>
+                    <label class="quiz-option"><input type="radio" name="q5" value="2"><span>Infection ➔ Sepsis ➔ Vasodilation ➔ Low CO</span></label>
+                    <label class="quiz-option"><input type="radio" name="q5" value="3"><span>Fluid Overload ➔ High CO ➔ Renal Failure ➔ Fluid Overload</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="quiz-question" data-correct-index="3" data-explanation="Oliguria (low urine output), specifically less than 20 ml/hour, is a key sign of poor tissue perfusion in cardiogenic shock.">
+                    <p class="text-lg font-semibold mb-4">6. All of the following are symptoms of cardiogenic shock EXCEPT:</p>
+                    <label class="quiz-option"><input type="radio" name="q6" value="0"><span>Cold, pale, clammy skin</span></label>
+                    <label class="quiz-option"><input type="radio" name="q6" value="1"><span>Weak peripheral pulses and tachycardia</span></label>
+                    <label class="quiz-option"><input type="radio" name="q6" value="2"><span>Systolic BP drop of 30 mmHg or more</span></label>
+                    <label class="quiz-option"><input type="radio" name="q6" value="3"><span>Polyuria (high urine output)</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="quiz-question" data-correct-index="1" data-explanation="HDL is the 'good' cholesterol because it *prevents* the deposition of other lipids in the artery walls. LDL is the 'bad' cholesterol that gets deposited.">
+                    <p class="text-lg font-semibold mb-4">7. Which type of lipoprotein is considered "good" because it *prevents* the deposition of lipids in arteriolar walls?</p>
+                    <label class="quiz-option"><input type="radio" name="q7" value="0"><span>LDL (Low-Density Lipoprotein)</span></label>
+                    <label class="quiz-option"><input type="radio" name="q7" value="1"><span>HDL (High-Density Lipoprotein)</span></label>
+                    <label class="quiz-option"><input type="radio" name="q7" value="2"><span>VLDL (Very-Low-Density Lipoprotein)</span></label>
+                    <label class="quiz-option"><input type="radio" name="q7" value="3"><span>All lipoproteins are considered 'bad'.</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="quiz-question" data-correct-index="3" data-explanation="Beta-blockers and oral contraceptives are two drug classes listed as potential causes of hyperlipidemia.">
+                    <p class="text-lg font-semibold mb-4">8. Hyperlipidemia can be caused by all of the following EXCEPT:</p>
+                    <label class="quiz-option"><input type="radio" name="q8" value="0"><span>High-fat diet and sedentary life</span></label>
+                    <label class="quiz-option"><input type="radio" name="q8" value="1"><span>Genetics</span></label>
+                    <label class="quiz-option"><input type="radio" name="q8" value="2"><span>β-blockers and oral contraceptives</span></label>
+                    <label class="quiz-option"><input type="radio" name="q8" value="3"><span>High serum levels of HDL</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="quiz-question" data-correct-index="0" data-explanation="In the development of atherosclerosis, monocytes enter the injured area, consume lipoproteins, and become lipid-filled 'foam cells'.">
+                    <p class="text-lg font-semibold mb-4">9. In the pathophysiology of atherosclerosis, what are "foam cells"?</p>
+                    <label class="quiz-option"><input type="radio" name="q9" value="0"><span>Monocytes that have phagocytized lipoproteins</span></label>
+                    <label class="quiz-option"><input type="radio" name="q9" value="1"><span>Platelets that have adhered to the lesion</span></label>
+                    <label class="quiz-option"><input type="radio" name="q9" value="2"><span>Epithelial cells that have mutated</span></label>
+                    <label class="quiz-option"><input type="radio" name="q9" value="3"><span>Smooth muscle cells that have calcified</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="quiz-question" data-correct-index="1" data-explanation="Atherosclerosis (the buildup of plaque) is the most common cause of Coronary Artery Disease (CAD).">
+                    <p class="text-lg font-semibold mb-4">10. What is the *most common* cause of Coronary Artery Disease (CAD)?</p>
+                    <label class="quiz-option"><input type="radio" name="q10" value="0"><span>Cardiac Tamponade</span></label>
+                    <label class="quiz-option"><input type="radio" name="q10" value="1"><span>Atherosclerosis</span></label>
+                    <label class="quiz-option"><input type="radio" name="q10" value="2"><span>A genetic defect in the heart muscle</span></label>
+                    <label class="quiz-option"><input type="radio" name="q10" value="3"><span>Chronic renal failure</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <!-- Question 11 -->
+                <div class="quiz-question" data-correct-index="3" data-explanation="Oxygen deprivation (ischemia) forces the heart to shift to anaerobic metabolism, which produces lactic acid. This lowers the pH and impairs left ventricular function.">
+                    <p class="text-lg font-semibold mb-4">11. In CAD, oxygen deprivation forces the myocardium to shift to anaerobic metabolism. What is the end product that accumulates and impairs function?</p>
+                    <label class="quiz-option"><input type="radio" name="q11" value="0"><span>Glucose</span></label>
+                    <label class="quiz-option"><input type="radio" name="q11" value="1"><span>Pyruvic acid</span></label>
+                    <label class="quiz-option"><input type="radio" name="q11" value="2"><span>Carbon dioxide</span></label>
+                    <label class="quiz-option"><input type="radio" name="q11" value="3"><span>Lactic acid</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <!-- Question 12 -->
+                <div class="quiz-question" data-correct-index="0" data-explanation="Unstable angina is pain that increases in frequency and duration and is more easily induced, indicating a more severe and dangerous condition.">
+                    <p class="text-lg font-semibold mb-4">12. Angina pain that is predictable and relieved by rest or nitrates is called:</p>
+                    <label class="quiz-option"><input type="radio" name="q12" value="0"><span>Stable angina</span></label>
+                    <label class="quiz-option"><input type="radio" name="q12" value="1"><span>Unstable angina</span></label>
+                    <label class="quiz-option"><input type="radio" name="q12" value="2"><span>Myocardial infarction</span></label>
+                    <label class="quiz-option"><input type="radio" name="q12" value="3"><span>Cardiogenic shock</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+                
+                <!-- Question 13 -->
+                <div class="quiz-question" data-correct-index="1" data-explanation="Left-Sided Heart Failure means the left ventricle can't pump blood to the body, so it backs up into the lungs, causing pulmonary congestion and edema.">
+                    <p class="text-lg font-semibold mb-4">13. Left-Sided Heart Failure is primarily characterized by:</p>
+                    <label class="quiz-option"><input type="radio" name="q13" value="0"><span>Systemic edema, JVD, and liver swelling</span></label>
+                    <label class="quiz-option"><input type="radio" name="q13" value="1"><span>Pulmonary congestion and pulmonary edema</span></label>
+                    <label class="quiz-option"><input type="radio" name="q13" value="2"><span>A rapid drop in systolic blood pressure</span></label>
+                    <label class="quiz-option"><input type="radio" name="q13" value="3"><span>Fluid accumulation in the pericardial sac</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <!-- Question 14 -->
+                <div class="quiz-question" data-correct-index="3" data-explanation="Right-Sided Heart Failure means the right ventricle can't pump blood to the lungs, so it backs up into the body (systemic circulation). This causes congestion, jugular vein distention (JVD), and edema in the extremities.">
+                    <p class="text-lg font-semibold mb-4">14. Right-Sided Heart Failure is primarily characterized by:</p>
+                    <label class="quiz-option"><input type="radio" name="q14" value="0"><span>Pulmonary edema and coughing</span></label>
+                    <label class="quiz-option"><input type="radio" name="q14" value="1"><span>A 'vicious cycle' of myocardial ischemia</span></label>
+                    <label class="quiz-option"><input type="radio" name="q14" value="2"><span>Impaired diastolic filling due to compression</span></label>
+                    <label class="quiz-option"><input type="radio" name="q14" value="3"><span>Systemic congestion, JVD, and tissue edema</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <!-- Question 15 -->
+                <div class="quiz-question" data-correct-index="0" data-explanation="The most common cause of right-sided heart failure is profound backward flow *due to* left-sided heart failure (the left side fails, backing blood into the lungs, which stresses and fails the right side).">
+                    <p class="text-lg font-semibold mb-4">15. What is the *most common* cause of Right-Sided Heart Failure?</p>
+                    <label class="quiz-option"><input type="radio" name="q15" value="0"><span>Left-Sided Heart Failure</span></label>
+                    <label class="quiz-option"><input type="radio" name="q15" value="1"><span>Atherosclerosis in the right coronary artery</span></label>
+                    <label class="quiz-option"><input type="radio" name="q15" value="2"><span>Acute right ventricular infarction</span></label>
+                    <label class="quiz-option"><input type="radio" name="q15" value="3"><span>Cardiac tamponade</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <!-- Question 16 -->
+                <div class="quiz-question" data-correct-index="2" data-explanation="Hypertension is defined as a sustained systolic pressure of 140 mm Hg or higher OR a diastolic pressure of 90 mm Hg or higher.">
+                    <p class="text-lg font-semibold mb-4">16. Hypertension is defined as a sustained blood pressure of:</p>
+                    <label class="quiz-option"><input type="radio" name="q16" value="0"><span>120 / 80 mm Hg or higher</span></label>
+                    <label class="quiz-option"><input type="radio" name="q16" value="1"><span>130 / 85 mm Hg or higher</span></label>
+                    <label class="quiz-option"><input type="radio" name="q16" value="2"><span>140 / 90 mm Hg or higher</span></label>
+                    <label class="quiz-option"><input type="radio" name="q16" value="3"><span>160 / 100 mm Hg or higher</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <!-- Question 17 -->
+                <div class="quiz-question" data-correct-index="1" data-explanation="Essential (Primary) Hypertension has a complex, multi-factorial etiology. Secondary Hypertension is caused by a specific systemic disease.">
+                    <p class="text-lg font-semibold mb-4">17. What is the difference between Essential and Secondary hypertension?</p>
+                    <label class="quiz-option"><input type="radio" name="q17" value="0"><span>Essential HTN is mild; Secondary HTN is severe.</span></label>
+                    <label class="quiz-option"><input type="radio" name="q17" value="1"><span>Essential HTN has a complex etiology; Secondary HTN is related to a specific disease.</span></label>
+                    <label class="quiz-option"><input type="radio" name="q17" value="2"><span>Essential HTN is curable; Secondary HTN is not.</span></label>
+                    <label class="quiz-option"><input type="radio" name="q17" value="3"><span>Essential HTN is caused by high CO; Secondary HTN is caused by high peripheral resistance.</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <!-- Question 18 -->
+                <div class="quiz-question" data-correct-index="0" data-explanation="Abnormal release of Renin leads to the formation of Angiotensin II, which is a potent vasoconstrictor and also increases blood volume (by stimulating aldosterone).">
+                    <p class="text-lg font-semibold mb-4">18. According to the theories of HTN, abnormal renin release results in the formation of which substance that constricts arterioles?</p>
+                    <label class="quiz-option"><input type="radio" name="q18" value="0"><span>Angiotensin II</span></label>
+                    <label class="quiz-option"><input type="radio" name="q18" value="1"><span>Aldosterone</span></label>
+                    <label class="quiz-option"><input type="radio" name="q18" value="2"><span>Norepinephrine</span></label>
+                    <label class="quiz-option"><input type="radio" name="q18" value="3"><span>Cortisol</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <!-- Question 19 -->
+                <div class="quiz-question" data-correct-index="3" data-explanation="Cushing's syndrome involves increased cortisol, which raises blood pressure by increasing renal sodium retention and angiotensin II levels.">
+                    <p class="text-lg font-semibold mb-4">19. Which cause of secondary HTN involves increased cortisol levels leading to renal sodium retention?</p>
+                    <label class="quiz-option"><input type="radio" name="q19" value="0"><span>Pheochromocytoma</span></label>
+                    <label class="quiz-option"><input type="radio" name="q19" value="1"><span>Chronic Kidney Disease</span></label>
+                    <label class="quiz-option"><input type="radio" name="q19" value="2"><span>Primary Aldosteronism</span></label>
+                    <label class="quiz-option"><input type="radio" name="q19" value="3"><span>Cushing's syndrome</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+
+                <!-- Question 20 -->
+                <div class="quiz-question" data-correct-index="1" data-explanation="A pheochromocytoma is an adrenal tumor that secretes epinephrine (increasing cardiac rate/contractility) and norepinephrine (increasing peripheral resistance).">
+                    <p class="text-lg font-semibold mb-4">20. Which cause of secondary HTN involves a tumor secreting epinephrine and norepinephrine?</p>
+                    <label class="quiz-option"><input type="radio" name="q20" value="0"><span>Cushing's syndrome</span></label>
+                    <label class="quiz-option"><input type="radio" name="q20" value="1"><span>Pheochromocytoma</span></label>
+                    <label class="quiz-option"><input type="radio" name="q20" value="2"><span>Primary Aldosteronism</span></label>
+                    <label class="quiz-option"><input type="radio" name="q20" value="3"><span>Chronic Kidney Disease</span></label>
+                    <div class="feedback hidden"></div>
+                </div>
+
+
+                <div class="text-center">
+                    <button type="submit" id="submit-quiz" class="w-full md:w-auto">Grade My Quiz!</button>
+                </div>
+            </form>
+
+            <div id="quiz-results" class="hidden mt-8 text-center">
+                <h3 class="text-2xl font-bold mb-4">Quiz Complete!</h3>
+                <p class="text-xl">Your Score: <span id="quiz-score" class="font-bold"></span></p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- Accordion Logic ---
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    const isActive = this.classList.contains('active');
+
+                    if (isActive) {
+                        this.classList.remove('active');
+                        content.style.maxHeight = null;
+                    } else {
+                        this.classList.add('active');
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                    }
+                });
+            });
+
+            // --- Click to Reveal Logic ---
+            const revealTexts = document.querySelectorAll('.reveal-text');
+            const revealAnswers = [
+                '> 40" (101.6 cm)',
+                '> 35" (88.9 cm)',
+                'cardiogenic shock',
+                '40%',
+                '30 mm Hg',
+                '< 20 ml/hour',
+                'β-blockers, oral contraceptives',
+                'Stable Angina',
+                'Unstable Angina'
+            ];
+            
+            let revealIndex = 0;
+            revealTexts.forEach(span => {
+                if (revealIndex < revealAnswers.length) {
+                    span.dataset.answer = revealAnswers[revealIndex];
+                    revealIndex++;
+                }
+                
+                span.addEventListener('click', function() {
+                    if (!this.classList.contains('revealed')) {
+                        this.textContent = this.dataset.answer;
+                        this.classList.add('revealed');
+                    }
+                });
+            });
+
+            // --- Drag and Drop Logic ---
+            const sorterItems = document.querySelectorAll('.sorter-item');
+            const sorterBuckets = document.querySelectorAll('.sorter-bucket .sorter-items');
+            let draggedItem = null;
+            sorterItems.forEach(item => {
+                item.addEventListener('dragstart', (e) => {
+                    draggedItem = e.target;
+                    setTimeout(() => e.target.classList.add('dragging'), 0);
+                });
+                item.addEventListener('dragend', () => {
+                    if (draggedItem) {
+                        draggedItem.classList.remove('dragging');
+                    }
+                    draggedItem = null;
+                });
+            });
+            sorterBuckets.forEach(bucket => {
+                bucket.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    bucket.parentElement.classList.add('drag-over');
+                });
+                bucket.addEventListener('dragleave', () => {
+                    bucket.parentElement.classList.remove('drag-over');
+                });
+                bucket.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    bucket.parentElement.classList.remove('drag-over');
+                    if (draggedItem) {
+                        const correctBucketId = draggedItem.dataset.correctBucket;
+                        const droppedBucketId = bucket.dataset.bucketId;
+                        const feedbackSpan = bucket.parentElement.querySelector('.sorter-feedback');
+                        bucket.appendChild(draggedItem);
+                        draggedItem = null; 
+                        
+                        // Check all items in this bucket
+                        let allCorrect = true;
+                        const itemsInBucket = bucket.querySelectorAll('.sorter-item');
+                        itemsInBucket.forEach(item => {
+                            if (item.dataset.correctBucket !== droppedBucketId) {
+                                allCorrect = false;
+                            }
+                        });
+
+                        if (itemsInBucket.length > 0) {
+                            if (allCorrect) {
+                                feedbackSpan.textContent = 'Correct!';
+                                feedbackSpan.className = 'sorter-feedback correct';
+                            } else {
+                                feedbackSpan.textContent = 'One or more items are incorrect.';
+                                feedbackSpan.className = 'sorter-feedback incorrect';
+                            }
+                        } else {
+                             feedbackSpan.className = 'sorter-feedback';
+                        }
+                    }
+                });
+            });
+
+            // --- Flashcard Logic (Deck 1) ---
+            const flashcardData1 = [
+                { q: "What is the primary cause of CV-related death?", a: "Myocardial Infarction (MI), or heart attack." },
+                { q: "What is a major *non-modifiable* risk factor for CV disease?", a: "Age, Male Gender (pre-menopause), or Family History." },
+                { q: "What is a major *modifiable* risk factor for CV disease?", a: "High serum lipids, HTN, smoking, diabetes, obesity, stress, sedentary lifestyle." },
+                { q: "What is Cardiac Tamponade?", a: "Fluid/blood in the pericardial sac compresses the heart, impairing diastolic filling and ⬇️ CO." },
+                { q: "What is Cardiogenic Shock?", a: "Pump failure; diminished CO severely impairs tissue perfusion. Often from an MI > 40% of the heart." },
+                { q: "What are the symptoms of cardiogenic shock?", a: "Signs of poor tissue perfusion: cold/clammy skin, ⬇️ BP, weak pulse, tachycardia, oliguria (<20ml/hr)." },
+                { q: "What is the 'vicious cycle' of cardiogenic shock?", a: "Low CO ➔ Sympathetic Compensation ➔ ⬆️ O2 Demand ➔ Myocardial Ischemia ➔ Even Lower CO." },
+                { q: "What is Atherosclerosis?", a: "Deposition of plasma lipids (plaques) in the artery walls." },
+                { q: "LDL vs. HDL", a: "LDL = 'Bad' cholesterol (deposits). HDL = 'Good' cholesterol (prevents deposition)." },
+                { q: "What are 'foam cells'?", a: "Monocytes that have consumed lipoproteins in an arterial wall, a key step in atherosclerosis." },
+                { q: "What is the most common cause of Coronary Artery Disease (CAD)?", a: "Atherosclerosis." },
+                { q: "What is Myocardial Ischemia?", a: "A temporary deficiency of blood flow and oxygen to the heart muscle." }
+            ];
+
+            setupFlashcardDeck('flashcard', 'flashcard-front-text', 'flashcard-back-text', 'prev-card', 'next-card', 'flashcard-counter', flashcardData1, 12);
+
+            // --- Flashcard Logic (Deck 2) ---
+            const flashcardData2 = [
+                { q: "What is the classic sign of CAD?", a: "Angina (burning, squeezing, or crushing chest pain)." },
+                { q: "What causes the pain in angina?", a: "A shift to anaerobic metabolism, which produces an accumulation of lactic acid, reducing cellular pH." },
+                { q: "Stable vs. Unstable Angina", a: "Stable = predictable, relieved by rest/nitrates. Unstable = increasing frequency/duration, more easily induced." },
+                { q: "What is Heart Failure?", a: "The myocardium can't pump effectively enough to meet the body's metabolic needs." },
+                { q: "Left-Sided HF causes...", a: "Blood to back up into the LUNGS, causing pulmonary congestion and edema." },
+                { q: "Right-Sided HF causes...", a: "Blood to back up into the BODY, causing systemic congestion (JVD, liver swelling, tissue edema)." },
+                { q: "What is the most common cause of Right-Sided HF?", a: "Left-Sided HF." },
+                { q: "Define Hypertension (HTN).", a: "Sustained systolic blood pressure ≥ 140 mm Hg or diastolic ≥ 90 mm Hg." },
+                { q: "Primary (Essential) HTN vs. Secondary HTN", a: "Primary = complex/unknown etiology. Secondary = related to a specific systemic disease." },
+                { q: "What is the most common cause of Secondary HTN?", a: "Chronic Kidney Disease." },
+                { q: "What is Pheochromocytoma?", a: "A tumor of the adrenal medulla that secretes epinephrine and norepinephrine, causing secondary HTN." },
+                { q: "What is Cushing's Syndrome?", a: "A condition of increased cortisol, which causes secondary HTN by increasing Na+ retention and Angiotensin II." },
+                { q: "What is the main effect of HTN on the heart?", a: "Increases the heart's workload, causing Left Ventricular Hypertrophy, which can lead to HF." }
+            ];
+
+            setupFlashcardDeck('flashcard-2', 'flashcard-front-text-2', 'flashcard-back-text-2', 'prev-card-2', 'next-card-2', 'flashcard-counter-2', flashcardData2, 13);
+            
+            // --- Reusable Flashcard Setup Function ---
+            function setupFlashcardDeck(cardId, frontId, backId, prevId, nextId, counterId, data, totalCards) {
+                let currentCard = 0;
+                const flashcard = document.getElementById(cardId);
+                const frontText = document.getElementById(frontId);
+                const backText = document.getElementById(backId);
+                const prevBtn = document.getElementById(prevId);
+                const nextBtn = document.getElementById(nextId);
+                const counter = document.getElementById(counterId);
+
+                function updateFlashcard() {
+                    frontText.innerHTML = data[currentCard].q;
+                    backText.innerHTML = data[currentCard].a;
+                    flashcard.classList.remove('is-flipped');
+                    counter.textContent = `Card ${currentCard + 1} / ${totalCards}`;
+                    prevBtn.disabled = currentCard === 0;
+                    nextBtn.disabled = currentCard === data.length - 1;
+                }
+
+                flashcard.addEventListener('click', () => {
+                    flashcard.classList.toggle('is-flipped');
+                });
+
+                prevBtn.addEventListener('click', () => {
+                    if (currentCard > 0) {
+                        currentCard--;
+                        updateFlashcard();
+                    }
+                });
+
+                nextBtn.addEventListener('click', () => {
+                    if (currentCard < data.length - 1) {
+                        currentCard++;
+                        updateFlashcard();
+                    }
+                });
+
+                updateFlashcard(); // Load the first card
+            }
+
+            // --- Quiz Logic ---
+            const quizForm = document.getElementById('quiz-form');
+            quizForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                let score = 0;
+                const totalQuestions = 20; // UPDATED TOTAL
+                
+                const questions = document.querySelectorAll('.quiz-question');
+                questions.forEach((question, index) => {
+                    const selectedOption = question.querySelector('input[type="radio"]:checked');
+                    const options = question.querySelectorAll('.quiz-option');
+                    const correctIndex = parseInt(question.dataset.correctIndex);
+                    const explanation = question.dataset.explanation;
+                    const feedbackEl = question.querySelector('.feedback');
+
+                    // Reset all options
+                    options.forEach(opt => {
+                        opt.classList.remove('correct', 'incorrect', 'selected');
+                    });
+
+                    if (selectedOption) {
+                        const selectedAnswer = parseInt(selectedOption.value);
+                        selectedOption.parentElement.classList.add('selected');
+
+                        if (selectedAnswer === correctIndex) {
+                            score++;
+                            selectedOption.parentElement.classList.add('correct');
+                            feedbackEl.innerHTML = `<strong>Correct!</strong> ${explanation}`;
+                            feedbackEl.className = 'feedback correct';
+                        } else {
+                            selectedOption.parentElement.classList.add('incorrect');
+                            options[correctIndex].classList.add('correct');
+                            feedbackEl.innerHTML = `<strong>Incorrect.</strong> ${explanation}`;
+                            feedbackEl.className = 'feedback incorrect';
+                        }
+                        feedbackEl.classList.remove('hidden');
+                    } else {
+                        // Mark correct if no answer was given (for review)
+                        options[correctIndex].classList.add('correct');
+                        feedbackEl.innerHTML = `<strong>The correct answer is:</strong> ${explanation}`;
+                        feedbackEl.className = 'feedback incorrect';
+                        feedbackEl.classList.remove('hidden');
+                    }
+                });
+
+                const scorePercent = Math.round((score / totalQuestions) * 100);
+                document.getElementById('quiz-score').textContent = `${score} / ${totalQuestions} (${scorePercent}%)`;
+                
+                const quizResults = document.getElementById('quiz-results');
+                quizResults.classList.remove('hidden');
+                quizResults.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Add click listener to quiz options for immediate selection styling
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const question = this.closest('.quiz-question');
+                    const questionOptions = question.querySelectorAll('.quiz-option');
+                    // Remove 'selected' from siblings
+                    questionOptions.forEach(opt => opt.classList.remove('selected'));
+                    // Add 'selected' to clicked
+                    this.classList.add('selected');
+                    // Check the hidden radio button
+                    this.querySelector('input[type="radio"]').checked = true;
+                });
+            });
+
+        });
+    </script>
+
+</body>
+</html>
